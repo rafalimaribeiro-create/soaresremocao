@@ -26,8 +26,14 @@
     analytics: 'G-1T85GQZYMC',
     // Google Ads: ID de conversão (AW-XXXXXXXXX) e rótulos de cada conversão.
     // Vazio = nada do Ads é carregado.
-    // Conta 105-664-3088. Uma única ação de conversão, "Contato pelo site
-    // (WhatsApp/telefone/e-mail)", contagem "Uma" — por isso o mesmo rótulo nos três.
+    // ATENÇÃO: esta tag pertence à conta 105-664-3088, que está BLOQUEADA
+    // (forma de pagamento excluída; 0 impressões desde 18/11/2026). A conta nova
+    // 129-106-6913 tem ação de conversão própria, com OUTRO ID e OUTRO rótulo.
+    // Enquanto não forem trocados aqui, a conta nova não registra conversão.
+    // Onde achar: Ads > Metas > Conversões > a ação > "Configurar tag" > "Instalar
+    // manualmente" — o ID é o AW-... e o rótulo é o valor de send_to após a barra.
+    // Uma única ação de conversão, "Contato pelo site (WhatsApp/telefone/e-mail)",
+    // contagem "Uma" — por isso o mesmo rótulo nos três eventos.
     ads: 'AW-737818455',
     adsConversoes: {
       contato_whatsapp:  'PZeUCOKbw70dENfu6N8C',   // contato por WhatsApp
@@ -87,10 +93,15 @@
 
 
   /* ---------------------------------------------------------
-     Medição de audiência (Google Analytics 4)
+     Medição de audiência (Google Analytics 4 e Google Ads)
 
-     Só carrega depois que o visitante aceita. Sem aceite, nenhum
-     script de terceiro é baixado e nenhum cookie é gravado.
+     Três estados, conforme o aviso de cookies:
+       aceito    — medição completa, com cookie.
+       sem resposta — modo restrito do Google ("consent mode"): nenhum
+                   cookie é gravado, os dados do anúncio são redigidos e o
+                   Google recebe só um sinal estatístico, sem identificador.
+                   É o que permite contar a conversão de quem ignora o aviso.
+       recusado  — nada é enviado e nenhum script de terceiro é baixado.
      --------------------------------------------------------- */
   var CHAVE_CONSENTIMENTO = 'sr_consentimento_medicao';
 
@@ -103,22 +114,62 @@
     try { localStorage.setItem(CHAVE_CONSENTIMENTO, valor); } catch (e) {}
   }
 
-  function carregaAnalytics() {
+  // Prepara o dataLayer e a função gtag sem baixar nada ainda. Os comandos
+  // empilhados aqui são consumidos pelo gtag.js quando ele chegar.
+  function preparaFila() {
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag !== 'function') {
+      window.gtag = function () { window.dataLayer.push(arguments); };
+    }
+  }
+
+  // Modo restrito: o visitante ainda não respondeu o aviso.
+  // Nenhum cookie é gravado e os dados do anúncio são redigidos; o Google
+  // recebe apenas um sinal estatístico, sem identificador. É o "consent mode"
+  // que o próprio Google especifica e que vigora por padrão na Europa.
+  function defineConsentimentoRestrito() {
+    preparaFila();
+    window.gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      wait_for_update: 500
+    });
+    window.gtag('set', 'ads_data_redaction', true);
+    window.gtag('set', 'url_passthrough', false);
+  }
+
+  function liberaConsentimento() {
+    preparaFila();
+    window.gtag('consent', 'update', {
+      ad_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'granted',
+      analytics_storage: 'granted'
+    });
+    window.gtag('set', 'ads_data_redaction', false);
+  }
+
+  var medicaoCarregada = false;
+
+  function carregaMedicao() {
     var idPrincipal = CONFIG.analytics || CONFIG.ads;
-    if (!idPrincipal || window.gtag) return;
+    if (!idPrincipal || medicaoCarregada) return;
+    medicaoCarregada = true;
+    preparaFila();
+    window.gtag('js', new Date());
+    // GA4 já trunca o IP por padrão; não há parâmetro a passar.
+    if (CONFIG.analytics) window.gtag('config', CONFIG.analytics);
+    if (CONFIG.ads) window.gtag('config', CONFIG.ads);
     var script = document.createElement('script');
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + idPrincipal;
     document.head.appendChild(script);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    if (CONFIG.analytics) window.gtag('config', CONFIG.analytics, { anonymize_ip: true });
-    if (CONFIG.ads) window.gtag('config', CONFIG.ads);
   }
 
-  // Registra um evento. Sem consentimento ou sem ID configurado, não faz nada.
-  // Havendo rótulo de conversão do Ads para esse evento, dispara a conversão junto.
+  // Registra um evento. Havendo rótulo de conversão do Ads para esse evento,
+  // dispara a conversão junto. Em modo restrito a conversão vai sem cookie.
   function rastrear(nome, parametros) {
     if (typeof window.gtag !== 'function') return;
     window.gtag('event', nome, parametros || {});
@@ -148,15 +199,39 @@
       if (!botao) return;
       var escolha = botao.getAttribute('data-consent');
       gravaConsentimento(escolha);
-      if (escolha === 'aceito') carregaAnalytics();
+      if (escolha === 'aceito') { liberaConsentimento(); carregaMedicao(); }
+      else desligaMedicao();
       aviso.remove();
     });
   }
 
-  if (CONFIG.analytics) {
+  // Recusa explícita: nada mais é enviado. O gtag já carregado é neutralizado
+  // e as próximas páginas não carregam nada.
+  function desligaMedicao() {
+    preparaFila();
+    window.gtag('consent', 'update', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+    window.gtag = function () {};
+  }
+
+  if (CONFIG.analytics || CONFIG.ads) {
     var consentimento = leConsentimento();
-    if (consentimento === 'aceito') carregaAnalytics();
-    else if (consentimento !== 'recusado') mostraAvisoDeCookies();
+    if (consentimento === 'aceito') {
+      preparaFila();
+      liberaConsentimento();
+      carregaMedicao();
+    } else if (consentimento === 'recusado') {
+      // Escolha respeitada: nenhum script de terceiro é baixado.
+    } else {
+      // Sem resposta ainda: mede em modo restrito, sem cookie, e pergunta.
+      defineConsentimentoRestrito();
+      carregaMedicao();
+      mostraAvisoDeCookies();
+    }
   }
 
   /* ---------------------------------------------------------
