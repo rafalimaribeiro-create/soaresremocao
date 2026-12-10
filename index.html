@@ -31,11 +31,27 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://soareseribeiro.adv.br/#site",
+  "url": "https://soareseribeiro.adv.br/",
+  "name": "Soares e Ribeiro Advocacia",
+  "inLanguage": "pt-BR",
+  "publisher": {
+    "@id": "https://soareseribeiro.adv.br/#escritorio"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
   "@type": "LegalService",
   "name": "Soares e Ribeiro Advocacia",
   "description": "Escritório de advocacia com atuação em remoção de servidor público e em inventário extrajudicial e judicial.",
   "url": "https://soareseribeiro.adv.br/",
-  "areaServed": { "@type": "Country", "name": "Brasil" },
+  "areaServed": {
+    "@type": "Country",
+    "name": "Brasil"
+  },
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "SHIN QI 16, Conjunto 2, Casa 16 — Lago Norte",
@@ -47,8 +63,18 @@
   "telephone": "+55-61-98192-0090",
   "availableLanguage": "pt-BR",
   "member": [
-    { "@type": "Person", "name": "Marcos Soares da Silva Júnior", "jobTitle": "Advogado", "identifier": "OAB/DF 33.915" },
-    { "@type": "Person", "name": "Rafael Lima Ribeiro", "jobTitle": "Advogado", "identifier": "OAB/DF 35.840" }
+    {
+      "@type": "Person",
+      "name": "Marcos Soares da Silva Júnior",
+      "jobTitle": "Advogado",
+      "identifier": "OAB/DF 33.915"
+    },
+    {
+      "@type": "Person",
+      "name": "Rafael Lima Ribeiro",
+      "jobTitle": "Advogado",
+      "identifier": "OAB/DF 35.840"
+    }
   ],
   "knowsAbout": [
     "Remoção de servidor público",
@@ -58,7 +84,61 @@
     "Partilha de bens",
     "Direito Administrativo",
     "Direito das Sucessões"
-  ]
+  ],
+  "@id": "https://soareseribeiro.adv.br/#escritorio",
+  "legalName": "Soares e Ribeiro Advocacia",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://soareseribeiro.adv.br/assets/img/logo.png"
+  },
+  "image": "https://soareseribeiro.adv.br/assets/img/og-imagem.jpg",
+  "knowsLanguage": "pt-BR",
+  "founder": [
+    {
+      "@type": "Person",
+      "name": "Marcos Soares da Silva Júnior",
+      "jobTitle": "Advogado",
+      "identifier": "OAB/DF 33.915",
+      "image": "https://soareseribeiro.adv.br/assets/img/marcos-soares.jpg"
+    },
+    {
+      "@type": "Person",
+      "name": "Rafael Lima Ribeiro",
+      "jobTitle": "Advogado",
+      "identifier": "OAB/DF 35.840",
+      "image": "https://soareseribeiro.adv.br/assets/img/rafael-ribeiro.jpg"
+    }
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Áreas de atuação",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Remoção de servidor público",
+          "url": "https://soareseribeiro.adv.br/remocao-servidor-publico.html"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Inventário extrajudicial e judicial",
+          "url": "https://soareseribeiro.adv.br/inventario.html"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Locação de imóveis",
+          "url": "https://soareseribeiro.adv.br/locacao.html"
+        }
+      }
+    ]
+  }
 }
 </script>
 
