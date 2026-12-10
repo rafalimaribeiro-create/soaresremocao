@@ -130,3 +130,18 @@ usando a versão antiga depois de um deploy, porque o nome do arquivo não muda.
 **Ao alterar o CSS ou o JS, rode `python3 versao.py` antes do commit.** O script
 recalcula o hash e reescreve o `?v=` nas 14 páginas. É idempotente: rodar duas
 vezes não faz diferença.
+
+## Sitemap e IndexNow
+
+`sitemap.py` regenera o `sitemap.xml` com `lastmod` tirado do `dateModified`
+do JSON-LD de cada página — a data em que o conteúdo mudou, não a do carimbo
+de cache. Rodar depois de publicar artigo:
+
+    python3 sitemap.py
+
+A chave do IndexNow fica num arquivo `<chave>.txt` na raiz. Para avisar o
+Bing e o Yandex de uma página nova:
+
+    curl -s -X POST https://api.indexnow.org/IndexNow \
+      -H 'Content-Type: application/json' \
+      -d '{"host":"soareseribeiro.adv.br","key":"<chave>","urlList":["https://soareseribeiro.adv.br/nova-pagina.html"]}'
