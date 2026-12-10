@@ -1,4 +1,87 @@
+# soareseribeiro.adv.br
+#
+# A regra geral abaixo já libera todo rastreador, inclusive os de IA.
+# Os agentes estão nomeados um por um de propósito: deixa explícito que o
+# acesso é intencional e evita que uma regra genérica futura os exclua
+# por descuido.
+
 User-agent: *
+Allow: /
+
+# --- Busca tradicional ---
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# --- OpenAI ---
+# GPTBot: treinamento. OAI-SearchBot: índice do ChatGPT Search.
+# ChatGPT-User: acesso disparado por um usuário durante a conversa.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# --- Anthropic ---
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# --- Google (Gemini e Vertex) ---
+# Bloquear Google-Extended não afeta a posição na Busca, mas tira o site
+# das respostas do Gemini. Fica liberado.
+User-agent: Google-Extended
+Allow: /
+
+# --- Perplexity ---
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# --- Apple ---
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# --- Common Crawl: alimenta muitos conjuntos de treinamento ---
+User-agent: CCBot
+Allow: /
+
+# --- Meta ---
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: FacebookBot
+Allow: /
+
+# --- Outros ---
+User-agent: Amazonbot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: MistralAI-User
 Allow: /
 
 Sitemap: https://soareseribeiro.adv.br/sitemap.xml
