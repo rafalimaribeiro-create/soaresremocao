@@ -7,6 +7,7 @@ Arquivo lido e atualizado pela rotina semanal de publicação. Mantenha-o em dia
 
 | Data | Artigo | Arquivo |
 |---|---|---|
+| 2026-12-16 | Herdeiro menor no inventário: o que o art. 12-A permitiu e quando o juízo continua obrigatório | `herdeiro-menor-inventario-extrajudicial-art-12-a.html` |
 | 2026-12-09 | Exercício provisório e licença para acompanhar cônjuge: quando cabe cada um | `licenca-afastamento-conjuge-exercicio-provisorio.html` |
 | 2026-12-02 | Inventário extrajudicial quando há testamento: o que mudou e o que ainda exige juízo | `inventario-extrajudicial-com-testamento.html` |
 | 2026-11-25 | Prescrição da ação disciplinar: quando o processo não pode mais punir | `prescricao-acao-disciplinar.html` |
@@ -27,13 +28,12 @@ Arquivo lido e atualizado pela rotina semanal de publicação. Mantenha-o em dia
 
 ## Fila (próximos temas, em ordem)
 
-1. Herdeiro menor no inventário: o que mudou com o art. 12-A da Resolução CNJ 35/2007 e quando o juízo ainda é obrigatório
-2. Remoção por processo seletivo: como atacar critérios de edital
-3. Sobrepartilha: bens descobertos depois de encerrado o inventário
-4. Cessão de direitos hereditários: o que é, quando serve e os efeitos tributários
-5. Redistribuição, cessão e remoção: três institutos que não se confundem
-6. Inventário negativo: para que serve e quando é exigido
-7. Alvará judicial para levantamento de FGTS, PIS e pequenas quantias
+1. Remoção por processo seletivo: como atacar critérios de edital
+2. Sobrepartilha: bens descobertos depois de encerrado o inventário
+3. Cessão de direitos hereditários: o que é, quando serve e os efeitos tributários
+4. Redistribuição, cessão e remoção: três institutos que não se confundem
+5. Inventário negativo: para que serve e quando é exigido
+6. Alvará judicial para levantamento de FGTS, PIS e pequenas quantias
 
 ## Regras de redação
 
