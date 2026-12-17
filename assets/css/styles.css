@@ -212,6 +212,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 3rem 0; }
 }
 .hero h1 { color: #fff; margin-bottom: 1.1rem; }
 .hero p { color: #b8c3ce; font-size: 1.1rem; max-width: 56ch; }
+.btn svg { width: 18px; height: 18px; flex: none; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 2rem; }
 .hero__note {
   margin-top: 2.2rem; padding-top: 1.4rem;

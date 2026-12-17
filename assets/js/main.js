@@ -428,12 +428,21 @@
     });
   }
 
-  // Demais botões de WhatsApp: data-wa-origem diz de qual deles veio o contato.
-  Array.prototype.forEach.call(document.querySelectorAll('a[data-wa-origem]'), function (link) {
-    link.addEventListener('click', function () {
-      rastrear('contato_whatsapp', { origem: link.getAttribute('data-wa-origem'), pagina: paginaDeOrigem() });
+  // Demais botões de WhatsApp. Ouve QUALQUER link de wa.me, não só os marcados:
+  // assim um link novo acrescentado adiante já nasce medido. data-wa-origem diz
+  // de qual botão veio o contato; sem ele, fica "link".
+  // Só se liga com a captura desligada — com ela ativa quem registra é o fluxo
+  // dela, e os dois juntos contariam a mesma conversão duas vezes.
+  if (!capturaAtiva) {
+    document.addEventListener('click', function (ev) {
+      var link = ev.target.closest && ev.target.closest('a[href*="wa.me/"]');
+      if (!link || link.classList.contains('float-wa')) return;   // o flutuante tem o seu
+      rastrear('contato_whatsapp', {
+        origem: link.getAttribute('data-wa-origem') || 'link',
+        pagina: paginaDeOrigem()
+      });
     });
-  });
+  }
 
   Array.prototype.forEach.call(document.querySelectorAll('a[href^="tel:"]'), function (link) {
     link.addEventListener('click', function () {
