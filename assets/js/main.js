@@ -428,6 +428,13 @@
     });
   }
 
+  // Demais botões de WhatsApp: data-wa-origem diz de qual deles veio o contato.
+  Array.prototype.forEach.call(document.querySelectorAll('a[data-wa-origem]'), function (link) {
+    link.addEventListener('click', function () {
+      rastrear('contato_whatsapp', { origem: link.getAttribute('data-wa-origem'), pagina: paginaDeOrigem() });
+    });
+  });
+
   Array.prototype.forEach.call(document.querySelectorAll('a[href^="tel:"]'), function (link) {
     link.addEventListener('click', function () {
       rastrear('contato_telefone', { numero: link.getAttribute('href').replace('tel:', '') });
